@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KGC Digital Presentation · Kayson Global Craft</title>
+    <link rel="icon" href="favicon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-navy: #0e1a2b; --x-navy2: #15243a; --x-ivory: #f4eee2; --x-ink: #1a2434;
+        --x-gold: #c9a868; --x-gold-ink: #75561f; --x-line: rgba(201, 168, 104, 0.35);
+        --x-serif: "Cormorant Garamond", Georgia, serif;
+        --x-h1: clamp(42px, 11vw, 72px); --x-h2: clamp(34px, 8.5vw, 52px); --x-h3: 26px;
+        --x-lead: 18px; --x-body: 15px; --x-pad: 64px 22px;
+      }
+      body.x-body { background: var(--x-navy); color: var(--x-ivory); }
+      .x-body .page { max-width: none; padding: 0; display: block; }
+      /* Shared slide system: stacked and visible by default */
+      .x-slide { position: relative; box-sizing: border-box; min-height: 100svh; padding: var(--x-pad);
+        display: flex; flex-direction: column; justify-content: center; gap: 0; overflow: hidden;
+        background: var(--x-navy); color: var(--x-ivory); border-bottom: 1px solid var(--x-line); font: var(--type-body); font-size: var(--x-body); }
+      .x-slide.x-ivory { background: var(--x-ivory); color: var(--x-ink); }
+      .x-slide.x-deep { background: var(--x-navy2); }
+      .x-in { position: relative; z-index: 1; max-width: 1360px; width: 100%; margin: 0 auto; }
+      .x-kicker { font: 500 13px/1.4 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; color: var(--x-gold); margin: 0 0 18px; }
+      .x-ivory .x-kicker { color: var(--x-gold-ink); }
+      .x-h { font-family: var(--x-serif); font-weight: 500; line-height: 1.04; letter-spacing: -0.01em; margin: 0; font-size: var(--x-h2); text-wrap: balance; }
+      h1.x-h { font-size: var(--x-h1); }
+      .x-h em { font-style: italic; color: var(--x-gold); }
+      .x-ivory .x-h em { color: var(--x-gold-ink); }
+      .x-rule { width: 64px; height: 1px; background: var(--x-gold); margin: 28px 0; border: 0; }
+      .x-lead { font-size: var(--x-lead); line-height: 1.5; max-width: 40em; margin: 0; opacity: 0.86; text-wrap: pretty; }
+      .x-slide p, .x-slide li { line-height: 1.5; }
+      .x-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+      .x-list li { padding-left: 26px; position: relative; }
+      .x-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 12px; height: 1px; background: var(--x-gold); }
+      .x-split { display: grid; gap: 36px; align-items: center; }
+      .x-media { margin: 0; position: relative; }
+      .x-media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+      .x-media figcaption { font: var(--type-caption); opacity: 0.7; margin-top: 10px; letter-spacing: 0.04em; }
+      .x-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+      .x-shade::after { content: ""; position: absolute; inset: 0; z-index: 0;
+        background: linear-gradient(90deg, rgba(14, 26, 43, 0.92) 0%, rgba(14, 26, 43, 0.6) 48%, rgba(14, 26, 43, 0.15) 100%); }
+      .x-cards { display: grid; gap: 18px; margin-top: 40px; grid-template-columns: 1fr; }
+      .x-card { border: 1px solid var(--x-line); border-radius: 4px; padding: 26px; background: #132136; }
+      .x-deep .x-card { background: #1a2b44; }
+      .x-ivory .x-card { background: #faf6ee; border-color: rgba(138, 106, 46, 0.3); }
+      .x-card h3 { font: 500 var(--x-h3)/1.15 var(--x-serif); margin: 0 0 10px; color: var(--x-gold); }
+      .x-ivory .x-card h3 { color: var(--x-gold-ink); }
+      .x-card p { margin: 0; opacity: 0.86; }
+      .x-card ul { margin: 12px 0 0; padding-left: 18px; opacity: 0.86; }
+      .x-num { font: 500 44px/1 var(--x-serif); color: var(--x-gold); margin: 0 0 14px; display: block; }
+      .x-ivory .x-num { color: var(--x-gold-ink); }
+      .x-prod img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; display: block; margin-bottom: 16px; }
+      .x-prod h3 { font: 500 var(--x-h3)/1.15 var(--x-serif); margin: 0 0 6px; }
+      .x-prod p { margin: 0; opacity: 0.8; }
+      .x-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+      .x-sw { border-radius: 4px; padding: 70px 16px 16px; font: var(--type-caption); letter-spacing: 0.06em; border: 1px solid var(--x-line); }
+      .x-sw b { display: block; font: 500 20px/1.2 var(--x-serif); letter-spacing: 0; margin-bottom: 2px; }
+      .x-type { margin-top: 28px; display: grid; gap: 6px; }
+      .x-type span { font: var(--type-caption); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+      .x-mark { width: 120px; height: 120px; object-fit: contain; }
+      .x-logo { width: min(560px, 90%); height: auto; display: block; margin-bottom: 36px; }
+      .x-flow { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 14px; counter-reset: f; }
+      .x-flow li { counter-increment: f; border-top: 1px solid var(--x-gold); padding-top: 16px; }
+      .x-flow li::before { content: "0" counter(f); display: block; font: 500 36px/1 var(--x-serif); color: var(--x-gold); margin-bottom: 10px; }
+      .x-flow b { display: block; font: 500 var(--x-h3)/1.15 var(--x-serif); margin-bottom: 6px; }
+      .x-flow span { opacity: 0.82; }
+      .x-url { font-family: "Geist Mono", monospace; font-size: 14px; color: var(--x-gold); word-break: break-all; }
+      a.x-url { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+      .x-ivory .x-url { color: var(--x-gold-ink); }
+      .x-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+      .x-btn { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 0 26px; border-radius: 2px;
+        border: 1px solid var(--x-gold); color: var(--x-gold); text-decoration: none; font: 500 14px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+        transition: background var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out); }
+      .x-btn:hover, .x-btn:focus-visible { background: var(--x-gold); color: var(--x-navy); }
+      .x-btn--solid { background: var(--x-gold); color: var(--x-navy); }
+      .x-btn--solid:hover, .x-btn--solid:focus-visible { background: var(--x-ivory); border-color: var(--x-ivory); }
+      .x-ivory .x-btn { border-color: var(--x-gold-ink); color: var(--x-gold-ink); }
+      .x-foot { font: var(--type-caption); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin-top: 48px; }
+      .x-note { font: var(--type-caption); opacity: 0.72; margin: 28px 0 0; max-width: 60em; line-height: 1.5; }
+      .x-pageno { position: absolute; right: 22px; bottom: 18px; font: 12px/1 "Geist Mono", monospace; opacity: 0.5; z-index: 1; margin: 0; }
+      .x-bar, .x-ui { display: none; }
+      @media (min-width: 761px) {
+        .x-split { grid-template-columns: 1fr 1fr; gap: 64px; }
+        .x-cards { grid-template-columns: repeat(var(--n, 3), 1fr); }
+        .x-flow { grid-template-columns: repeat(5, 1fr); }
+        .x-flow.x-flow--4 { grid-template-columns: repeat(4, 1fr); }
+        .x-flow.x-flow--6 { grid-template-columns: repeat(3, 1fr); }
+        :root { --x-pad: 80px 6vw; }
+      }
+      /* Deck mode: one 1600x900 stage scaled to the window */
+      .x-dm { --x-h1: 100px; --x-h2: 64px; --x-h3: 30px; --x-lead: 24px; --x-body: 19px; --x-pad: 90px 120px; }
+      .x-dm body { overflow: hidden; }
+      .x-dm .x-view { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+      .x-dm .x-stage { width: 1600px; height: 900px; position: relative; flex: none; transform: scale(var(--s, 1)); }
+      .x-dm .x-slide { position: absolute; inset: 0; min-height: 0; border: 0; opacity: 0; visibility: hidden;
+        transition: opacity 0.55s var(--ease-out), visibility 0.55s; }
+      .x-dm .x-slide.is-on { opacity: 1; visibility: visible; }
+      .x-dm .x-split { grid-template-columns: 1fr 1fr; gap: 80px; }
+      .x-dm .x-media img { aspect-ratio: auto; height: 660px; }
+      .x-dm .x-cards { grid-template-columns: repeat(var(--n, 3), 1fr); gap: 24px; }
+      .x-dm .x-card { padding: 32px; }
+      .x-dm .x-flow { grid-template-columns: repeat(5, 1fr); gap: 24px; }
+      .x-dm .x-flow.x-flow--4 { grid-template-columns: repeat(4, 1fr); }
+      .x-dm .x-flow.x-flow--6 { grid-template-columns: repeat(6, 1fr); }
+      .x-dm .x-note { font-size: 15px; }
+      .x-dm .x-prod img { aspect-ratio: auto; height: 420px; }
+      .x-dm .x-pageno { right: 120px; bottom: 44px; font-size: 14px; }
+      .x-dm .x-kicker { font-size: 15px; }
+      .x-dm .x-url { font-size: 18px; }
+      .x-dm .x-sw { padding-top: 96px; }
+      .x-dm .x-bar { display: block; position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 5; background: rgba(201, 168, 104, 0.15); }
+      .x-bar i { display: block; height: 100%; width: 0; background: var(--x-gold); transition: width 0.4s var(--ease-out); }
+      .x-dm .x-ui { display: flex; position: fixed; right: 16px; bottom: 14px; z-index: 5; gap: 4px; align-items: center;
+        background: rgba(14, 26, 43, 0.72); border: 1px solid var(--x-line); border-radius: var(--r-pill); padding: 2px 6px; backdrop-filter: blur(8px); }
+      .x-ui button { width: var(--tap); height: var(--tap); border: 0; background: none; color: var(--x-ivory); font: 18px/1 var(--sans); cursor: pointer; border-radius: 50%; }
+      .x-ui button:hover, .x-ui button:focus-visible { color: var(--x-gold); }
+      .x-count { font: 12px/1 "Geist Mono", monospace; color: var(--x-ivory); min-width: 52px; text-align: center; }
+      /* CSS reveals, only once the engine is running */
+      .x-ready.x-dm .x-slide .x-r { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms + 120ms); }
+      .x-ready.x-dm .x-slide.is-on .x-r { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .x-ready.x-dm .x-slide .x-r { transform: none; transition-duration: 0.01s; transition-delay: 0s; } }
+      /* Overview */
+      .x-dm.x-ov .x-view { display: block; overflow: auto; }
+      .x-dm.x-ov .x-stage { transform: none; width: auto; height: auto; display: grid; grid-template-columns: repeat(4, 1600px); gap: 80px; padding: 80px; zoom: var(--z, 0.2); }
+      .x-dm.x-ov .x-slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; cursor: pointer; transition: none; }
+      .x-dm.x-ov .x-slide.is-on { outline: 14px solid var(--x-gold); }
+      .x-dm.x-ov .x-slide * { pointer-events: none; }
+      .x-dm.x-ov .x-r { opacity: 1 !important; transform: none !important; }
+      @media print {
+        @page { size: 1600px 900px; margin: 0; }
+        html, body { background: var(--x-navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: visible !important; }
+        .x-view { position: static !important; display: block !important; overflow: visible !important; }
+        .x-stage { transform: none !important; width: 1600px !important; height: auto !important; display: block !important; zoom: 1 !important; padding: 0 !important; }
+        .x-slide { position: relative !important; inset: auto !important; width: 1600px; height: 900px; opacity: 1 !important; visibility: visible !important;
+          break-after: page; page-break-after: always; outline: 0 !important; transition: none !important; }
+        .x-r { opacity: 1 !important; transform: none !important; transition: none !important; }
+        .x-bar, .x-ui { display: none !important; }
+      }
+    </style>
+  </head>
+  <body class="x-body">
+    <div class="page" id="top">
+      <div class="x-bar" aria-hidden="true"><i></i></div>
+      <main class="x-view" aria-label="KGC Digital Presentation">
+        <div class="x-stage">
+          <!-- 1 -->
+          <section class="x-slide x-shade" id="s1" aria-label="Slide 1: Title">
+            <img class="x-bg" src="hero_dal.webp" alt="A shikara crossing a misty lake below snow peaks in Kashmir" />
+            <div class="x-in">
+              <img class="x-logo x-r" src="kgc-logo-ondark-transparent.png" alt="Kayson Global Craft, Fine Wool from the Valley of Kashmir" />
+              <p class="x-kicker x-r" style="--d: 1">Digital presentation</p>
+              <h1 class="x-h x-r" style="--d: 2">Bringing Kashmir's <em>finest wool</em><br />to the world, online.</h1>
+              <hr class="x-rule x-r" style="--d: 3" />
+              <p class="x-lead x-r" style="--d: 4">The brand, the website, the ads landing page and the plan to grow Kayson Global Craft digitally.</p>
+            </div>
+            <p class="x-pageno">01</p>
+          </section>
+          <!-- 2 -->
+          <section class="x-slide x-ivory" id="s2" aria-label="Slide 2: Agenda">
+            <div class="x-in">
+              <p class="x-kicker x-r">Agenda</p>
+              <h2 class="x-h x-r" style="--d: 1">What we'll walk through today.</h2>
+              <div class="x-cards" style="--n: 4">
+                <div class="x-card x-r" style="--d: 2"><span class="x-num">I</span><h3>The brand</h3><p>Who KGC is, the craft behind it and the opportunity online.</p></div>
+                <div class="x-card x-r" style="--d: 3"><span class="x-num">II</span><h3>The identity</h3><p>Palette, type, collection and the visual story.</p></div>
+                <div class="x-card x-r" style="--d: 4"><span class="x-num">III</span><h3>What's live</h3><p>The KGC India website, SEO and the ads landing page.</p></div>
+                <div class="x-card x-r" style="--d: 5"><span class="x-num">IV</span><h3>Growth</h3><p>Campaigns, the buyer journey, measurement and investment.</p></div>
+              </div>
+            </div>
+            <p class="x-pageno">02</p>
+          </section>
+          <!-- 3 -->
+          <section class="x-slide" id="s3" aria-label="Slide 3: The brand">
+            <div class="x-in x-split">
+              <div>
+                <p class="x-kicker x-r">The brand</p>
+                <h2 class="x-h x-r" style="--d: 1">Fine wool from the <em>Valley of Kashmir.</em></h2>
+                <hr class="x-rule x-r" style="--d: 2" />
+                <p class="x-lead x-r" style="--d: 3">Kayson Global Craft, a Srinagar house and sister concern of Kayson Agency, founded by H. B. Ahmed. It manufactures and supplies plain superfine Kashmiri wool shawls, stoles and dress-material fabrics for fashion designers, boutiques, wholesalers and exporters.</p>
+                <ul class="x-list x-r" style="--d: 4">
+                  <li>Plain superfine wool, soft hand and drape</li>
+                  <li>Custom colour dyeing to your shade card</li>
+                  <li>Samples before bulk</li>
+                  <li>Pan-India and export dispatch</li>
+                </ul>
+              </div>
+              <figure class="x-media x-r" style="--d: 2">
+                <img src="loom.webp" alt="An artisan's hands working a traditional wooden loom" />
+                <figcaption>Hand weaving on a traditional loom</figcaption>
+              </figure>
+            </div>
+            <p class="x-pageno">03</p>
+          </section>
+          <!-- 4 -->
+          <section class="x-slide x-ivory" id="s4" aria-label="Slide 4: The opportunity">
+            <div class="x-in x-split">
+              <figure class="x-media x-r">
+                <img src="p_weave_macro.webp" alt="Close-up of the twill weave of a camel wool shawl" />
+                <figcaption>The detail buyers want to see before they buy</figcaption>
+              </figure>
+              <div>
+                <p class="x-kicker x-r" style="--d: 1">The opportunity</p>
+                <h2 class="x-h x-r" style="--d: 2">The craft is world-class. <em>The buyer starts online.</em></h2>
+                <hr class="x-rule x-r" style="--d: 3" />
+                <ul class="x-list x-r" style="--d: 4">
+                  <li>Today KGC appears only on third-party directory listings, with no website of its own.</li>
+                  <li>Authentic Kashmiri wool competes with look-alikes on price</li>
+                  <li>Without a strong digital home, the story behind the product is lost</li>
+                  <li>A clear site and focused ads turn interest into enquiries</li>
+                </ul>
+              </div>
+            </div>
+            <p class="x-pageno">04</p>
+          </section>
+          <!-- 5 -->
+          <section class="x-slide" id="s5" aria-label="Slide 5: Our approach">
+            <div class="x-in">
+              <p class="x-kicker x-r">Our approach</p>
+              <h2 class="x-h x-r" style="--d: 1">Three pillars, one consistent brand.</h2>
+              <div class="x-cards" style="--n: 3">
+                <div class="x-card x-r" style="--d: 2"><span class="x-num">01</span><h3>Website</h3><p>The digital home: story, collection, craft and a direct way to enquire.</p></div>
+                <div class="x-card x-r" style="--d: 3"><span class="x-num">02</span><h3>Ads landing page</h3><p>One focused page for paid traffic, built to convert a click into an enquiry.</p></div>
+                <div class="x-card x-r" style="--d: 4"><span class="x-num">03</span><h3>Content &amp; campaigns</h3><p>Photography, social and paid ads that tell the Kashmir story and bring buyers in.</p></div>
+              </div>
+            </div>
+            <p class="x-pageno">05</p>
+          </section>
+          <!-- 6 -->
+          <section class="x-slide x-deep" id="s6" aria-label="Slide 6: Brand identity">
+            <div class="x-in x-split">
+              <div>
+                <p class="x-kicker x-r">Brand identity</p>
+                <h2 class="x-h x-r" style="--d: 1">Navy, ivory and gold: <em>quiet luxury.</em></h2>
+                <hr class="x-rule x-r" style="--d: 2" />
+                <p class="x-lead x-r" style="--d: 3">The mark is a chinar leaf with a K traced in its veins: Kashmir's heritage and permanence. It and a restrained palette carry the brand across the site, ads and social.</p>
+                <div class="x-type x-r" style="--d: 4">
+                  <span>Display</span><p class="x-h" style="font-size: 40px">Cormorant Garamond</p>
+                  <span>Text</span><p style="margin: 0; font-size: 20px; font-family: 'Jost', sans-serif">Jost, for clean, readable copy</p>
+                </div>
+              </div>
+              <div>
+                <img class="x-mark x-r" style="--d: 2" src="kgc-mark-256.png" alt="The KGC mark: a chinar leaf with a K in its veins" />
+                <div class="x-swatches x-r" style="--d: 3; grid-template-columns: repeat(2, 1fr)">
+                  <div class="x-sw" style="background: #0e1726; color: #f4eee2"><b>Midnight Navy</b>#0E1726</div>
+                  <div class="x-sw" style="background: #f4eee2; color: #0e1726"><b>Snow Ivory</b>#F4EEE2</div>
+                  <div class="x-sw" style="background: #d4b278; color: #0e1726"><b>Champagne Gold</b>#D4B278</div>
+                  <div class="x-sw" style="background: #9e2b25; color: #f4eee2"><b>Chinar Red</b>#9E2B25</div>
+                </div>
+              </div>
+            </div>
+            <p class="x-pageno">06</p>
+          </section>
+          <!-- 7 -->
+          <section class="x-slide x-ivory" id="s7" aria-label="Slide 7: The collection">
+            <div class="x-in">
+              <p class="x-kicker x-r">The collection</p>
+              <h2 class="x-h x-r" style="--d: 1">Three lines, one standard of craft.</h2>
+              <div class="x-cards" style="--n: 3; margin-top: 32px">
+                <div class="x-prod x-r" style="--d: 2"><img src="p_shawl_red.webp" alt="A rust red wool shawl over a wooden chair" /><h3>Shawls</h3><p>Generous, warm and drapey, in rich heritage colours.</p></div>
+                <div class="x-prod x-r" style="--d: 3"><img src="p_stoles_rolled.webp" alt="Six rolled fringed stoles in ivory, camel, mustard, grey, navy and maroon" /><h3>Stoles</h3><p>Lighter, everyday pieces in a full colour range.</p></div>
+                <div class="x-prod x-r" style="--d: 4"><img src="p_fabric_table.webp" alt="Folded wool fabric in ivory, beige, green and blue on a tailor's table" /><h3>Fabric</h3><p>Fine wool by the length for tailors and designers.</p></div>
+              </div>
+            </div>
+            <p class="x-pageno">07</p>
+          </section>
+          <!-- 8 -->
+          <section class="x-slide x-shade" id="s8" aria-label="Slide 8: Visual storytelling">
+            <img class="x-bg" src="model.webp" alt="A woman in a camel shawl walking through a Mughal garden in autumn" style="object-position: 70% 50%" />
+            <div class="x-in" style="max-width: 1360px">
+              <p class="x-kicker x-r">Visual storytelling</p>
+              <h2 class="x-h x-r" style="--d: 1; max-width: 11em">Sell the place, <em>not just the product.</em></h2>
+              <hr class="x-rule x-r" style="--d: 2" />
+              <ul class="x-list x-r" style="--d: 3; max-width: 30em">
+                <li>Kashmir's landscapes and seasons as the backdrop</li>
+                <li>Close-ups of weave and texture to prove quality</li>
+                <li>Pieces worn in real settings, not only flat lays</li>
+                <li>One warm, natural photographic style everywhere</li>
+              </ul>
+            </div>
+            <p class="x-pageno">08</p>
+          </section>
+          <!-- 9 -->
+          <section class="x-slide" id="s9" aria-label="Slide 9: The website">
+            <div class="x-in">
+              <p class="x-kicker x-r">The website · live</p>
+              <h2 class="x-h x-r" style="--d: 1">KGC India: the brand's <em>digital home.</em></h2>
+              <p class="x-url x-r" style="--d: 2; margin-top: 18px"><a class="x-url" href="https://algora25007.github.io/KGC-India/" target="_blank" rel="noopener">algora25007.github.io/KGC-India</a></p>
+              <ol class="x-flow x-flow--4">
+                <li class="x-r" style="--d: 3"><b>Hero</b><span>A cinematic Dal Lake opening.</span></li>
+                <li class="x-r" style="--d: 4"><b>The Collection</b><span>6 products, filters, 3D tilt, full-screen viewer and a WhatsApp enquiry per product.</span></li>
+                <li class="x-r" style="--d: 5"><b>The House</b><span>Heritage and the founder.</span></li>
+                <li class="x-r" style="--d: 6"><b>Colour Library</b><span>12 shades, each named for Kashmir.</span></li>
+                <li class="x-r" style="--d: 7"><b>For Trade</b><span>What designers, boutiques, wholesalers and exporters need to know.</span></li>
+                <li class="x-r" style="--d: 8"><b>Process</b><span>Fleece to finish, step by step.</span></li>
+                <li class="x-r" style="--d: 9"><b>FAQ</b><span>Answers to common buyer questions.</span></li>
+                <li class="x-r" style="--d: 10"><b>Enquiry</b><span>A form that sends to WhatsApp or email.</span></li>
+              </ol>
+            </div>
+            <p class="x-pageno">09</p>
+          </section>
+          <!-- 10 -->
+          <section class="x-slide x-ivory" id="s10" aria-label="Slide 10: Built to perform">
+            <div class="x-in x-split">
+              <div>
+                <p class="x-kicker x-r">Built to perform</p>
+                <h2 class="x-h x-r" style="--d: 1">Fast, mobile-first and <em>ready to share.</em></h2>
+                <ul class="x-list x-r" style="--d: 2">
+                  <li><strong>Mobile-first:</strong> designed for the phone, where most buyers browse</li>
+                  <li><strong>Fast:</strong> light, static pages that load quickly anywhere</li>
+                  <li><strong>Findable:</strong> clean structure and metadata for search</li>
+                  <li><strong>Shareable:</strong> a branded preview card on WhatsApp and social</li>
+                  <li><strong>Consistent:</strong> the same identity as the ads and content</li>
+                </ul>
+              </div>
+              <figure class="x-media x-r" style="--d: 2">
+                <img src="og-image.jpg" alt="The KGC share preview: the Kayson Global Craft logo over a misty Kashmir lake" style="aspect-ratio: 1200 / 630; height: auto" />
+                <figcaption>The share preview shown when a link is sent</figcaption>
+              </figure>
+            </div>
+            <p class="x-pageno">10</p>
+          </section>
+          <!-- 11 -->
+          <section class="x-slide x-deep" id="s11" aria-label="Slide 11: Built to be found on Google (SEO)">
+            <div class="x-in x-split">
+              <div>
+                <p class="x-kicker x-r">SEO</p>
+                <h2 class="x-h x-r" style="--d: 1">Built to be found <em>on Google.</em></h2>
+                <hr class="x-rule x-r" style="--d: 2" />
+                <p class="x-lead x-r" style="--d: 3">Page titles and descriptions target what trade buyers actually search:</p>
+                <ul class="x-list x-r" style="--d: 4">
+                  <li>“Kashmiri wool shawl manufacturer Srinagar”</li>
+                  <li>“Superfine wool stoles wholesale”</li>
+                  <li>“Wool dress material supplier Kashmir”</li>
+                </ul>
+              </div>
+              <div>
+                <ul class="x-list x-r" style="--d: 3; margin-top: 0">
+                  <li><strong>Structured data:</strong> Organization, LocalBusiness, Product list and FAQ for Google</li>
+                  <li><strong>sitemap.xml and robots.txt:</strong> every page discovered and indexed</li>
+                  <li><strong>Google Business Profile:</strong> KGC appears on Google Maps</li>
+                  <li><strong>Social share previews:</strong> a branded card wherever a link is shared</li>
+                </ul>
+              </div>
+            </div>
+            <p class="x-pageno">11</p>
+          </section>
+          <!-- 12 -->
+          <section class="x-slide" id="s12" aria-label="Slide 12: Ads landing page">
+            <div class="x-in x-split">
+              <div>
+                <p class="x-kicker x-r">Ads landing page · live</p>
+                <h2 class="x-h x-r" style="--d: 1">One page, one job: <em>turn a click into an enquiry.</em></h2>
+                <p class="x-url x-r" style="--d: 2; margin-top: 18px"><a class="x-url" href="https://algora25007.github.io/KGC-ads/" target="_blank" rel="noopener">algora25007.github.io/KGC-ads</a></p>
+                <ul class="x-list x-r" style="--d: 3">
+                  <li>Matches the ad's message and imagery, so the click feels continuous</li>
+                  <li>A clear headline, the collection and proof of craft</li>
+                  <li>No menus or distractions, just one call to action</li>
+                  <li>Built to measure every visit and enquiry</li>
+                </ul>
+                <div class="x-btns x-r" style="--d: 4"><a class="x-btn x-btn--solid" href="https://algora25007.github.io/KGC-ads/" target="_blank" rel="noopener">Open landing page →</a></div>
+              </div>
+              <figure class="x-media x-r" style="--d: 2">
+                <img src="stack.webp" alt="A stack of fringed wool shawls in seven colours on a wooden table" />
+                <figcaption>The full colour range, as featured in the ads</figcaption>
+              </figure>
+            </div>
+            <p class="x-pageno">12</p>
+          </section>
+          <!-- 13 -->
+          <section class="x-slide x-deep" id="s13" aria-label="Slide 13: What digital marketing does for KGC">
+            <div class="x-in">
+              <p class="x-kicker x-r">Why it matters</p>
+              <h2 class="x-h x-r" style="--d: 1">What digital marketing <em>does for KGC.</em></h2>
+              <div class="x-cards" style="--n: 3">
+                <div class="x-card x-r" style="--d: 2"><h3>Credibility</h3><p>A premium site makes KGC look like a global brand.</p></div>
+                <div class="x-card x-r" style="--d: 3"><h3>Reach beyond Srinagar</h3><p>Buyers across India and abroad, 24×7.</p></div>
+                <div class="x-card x-r" style="--d: 4"><h3>Leads on WhatsApp</h3><p>One-tap enquiries from every page and ad.</p></div>
+                <div class="x-card x-r" style="--d: 5"><h3>Better price perception</h3><p>Luxury presentation supports margins.</p></div>
+                <div class="x-card x-r" style="--d: 6"><h3>Measurable</h3><p>See which products, cities and ads bring enquiries.</p></div>
+                <div class="x-card x-r" style="--d: 7"><h3>An owned asset</h3><p>Unlike marketplace listings, the site and audience belong to KGC.</p></div>
+              </div>
+            </div>
+            <p class="x-pageno">13</p>
+          </section>
+          <!-- 14 -->
+          <section class="x-slide x-ivory" id="s14" aria-label="Slide 14: Campaign plan">
+            <div class="x-in">
+              <p class="x-kicker x-r">Campaign plan</p>
+              <h2 class="x-h x-r" style="--d: 1">Reach the right buyers <em>where they already look.</em></h2>
+              <div class="x-cards" style="--n: 3">
+                <div class="x-card x-r" style="--d: 2"><h3>Meta: Instagram &amp; Facebook</h3><p>Fashion designers, boutique owners, apparel businesses and textile importers in Indian metros and export markets.</p><ul><li>Reels of draping and weaving</li><li>A collection carousel</li><li>Click-to-WhatsApp ads</li><li>Retargeting site visitors with a sample offer</li></ul></div>
+                <div class="x-card x-r" style="--d: 3"><h3>Google Search</h3><p>Capture buyers already searching.</p><ul><li>Buyer-intent keywords: wholesale Kashmiri shawls, wool stoles supplier, wool dress material manufacturer</li><li>Call and WhatsApp extensions</li><li>Location targeting</li></ul></div>
+                <div class="x-card x-r" style="--d: 4"><h3>WhatsApp &amp; organic</h3><p>Personal follow-up and steady presence.</p><ul><li>WhatsApp Business catalogue</li><li>Fast replies to every enquiry</li><li>12 posts + 8 reels a month</li><li>Winter-season push, Oct–Feb</li></ul></div>
+              </div>
+            </div>
+            <p class="x-pageno">14</p>
+          </section>
+          <!-- 15 -->
+          <section class="x-slide" id="s15" aria-label="Slide 15: Customer journey">
+            <div class="x-in">
+              <p class="x-kicker x-r">Customer journey</p>
+              <h2 class="x-h x-r" style="--d: 1">From first glance to <em>repeat orders.</em></h2>
+              <ol class="x-flow x-flow--6">
+                <li class="x-r" style="--d: 2"><b>Discover</b><span>Sees an ad, post or search result rooted in Kashmir.</span></li>
+                <li class="x-r" style="--d: 3"><b>Land</b><span>Arrives on the ads landing page or website.</span></li>
+                <li class="x-r" style="--d: 4"><b>Enquire on WhatsApp</b><span>Sends an enquiry in one tap.</span></li>
+                <li class="x-r" style="--d: 5"><b>Approve samples</b><span>Checks shade, hand and drape before committing.</span></li>
+                <li class="x-r" style="--d: 6"><b>Bulk order</b><span>Places the production order.</span></li>
+                <li class="x-r" style="--d: 7"><b>Repeat orders</b><span>Returns for new shades each season.</span></li>
+              </ol>
+            </div>
+            <p class="x-pageno">15</p>
+          </section>
+          <!-- 16 -->
+          <section class="x-slide x-ivory" id="s16" aria-label="Slide 16: Measurement">
+            <div class="x-in">
+              <p class="x-kicker x-r">Measurement</p>
+              <h2 class="x-h x-r" style="--d: 1">What we track, <em>and why it matters.</em></h2>
+              <div class="x-cards" style="--n: 3">
+                <div class="x-card x-r" style="--d: 2"><h3>Enquiries per month</h3><p>The headline number: is trade demand growing?</p></div>
+                <div class="x-card x-r" style="--d: 3"><h3>Cost per WhatsApp lead</h3><p>What each enquiry costs, by channel and ad.</p></div>
+                <div class="x-card x-r" style="--d: 4"><h3>Sample requests</h3><p>Buyers serious enough to test the fabric.</p></div>
+                <div class="x-card x-r" style="--d: 5"><h3>Sample-to-bulk conversion</h3><p>How many samples become production orders.</p></div>
+                <div class="x-card x-r" style="--d: 6"><h3>Visitors by city and country</h3><p>Where demand comes from, to steer targeting.</p></div>
+                <div class="x-card x-r" style="--d: 7"><h3>Google ranking</h3><p>Position for the key buyer searches.</p></div>
+              </div>
+              <p class="x-note x-r" style="--d: 8">Meta Pixel + Google tag are ready on the ads page.</p>
+            </div>
+            <p class="x-pageno">16</p>
+          </section>
+          <!-- 17 -->
+          <section class="x-slide" id="s17" aria-label="Slide 17: Investment">
+            <div class="x-in">
+              <p class="x-kicker x-r">Investment</p>
+              <h2 class="x-h x-r" style="--d: 1">The website, <em>one-time.</em></h2>
+              <div class="x-cards" style="--n: 3">
+                <div class="x-card x-r" style="--d: 2"><span class="x-num">₹24,999</span><h3>Essential</h3><ul><li>Website</li><li>Domain and hosting for the first year</li><li>Basic SEO</li></ul></div>
+                <div class="x-card x-r" style="--d: 3; border-color: var(--x-gold)"><span class="x-num">₹44,999</span><h3>Premium</h3><p class="x-kicker" style="margin: 0 0 10px">Recommended</p><p>Everything in Essential, plus:</p><ul><li>Brand kit</li><li>Catalogue of up to 30 items</li><li>Google Business Profile</li><li>SEO for 15 keywords</li><li>3 months' support</li></ul></div>
+                <div class="x-card x-r" style="--d: 4"><span class="x-num">₹74,999</span><h3>Global Export</h3><p>Everything in Premium, plus:</p><ul><li>Multi-language</li><li>B2B catalogue PDF</li><li>Bulk enquiry cart</li><li>Analytics</li><li>6 months' support</li></ul></div>
+              </div>
+              <p class="x-note x-r" style="--d: 5">Ad budget is paid directly to Meta/Google. Monthly ad management and content are quoted separately. Renewal from ₹6,000/year from year two. GST extra if applicable.</p>
+            </div>
+            <p class="x-pageno">17</p>
+          </section>
+          <!-- 18 -->
+          <section class="x-slide x-deep" id="s18" aria-label="Slide 18: Thank you">
+            <div class="x-in">
+              <p class="x-kicker x-r">Thank you</p>
+              <h2 class="x-h x-r" style="--d: 1; font-size: var(--x-h1)">See KGC <em>live.</em></h2>
+              <hr class="x-rule x-r" style="--d: 2" />
+              <p class="x-lead x-r" style="--d: 3">Explore the website and the ads landing page, then let's agree the launch plan.</p>
+              <div class="x-btns x-r" style="--d: 4">
+                <a class="x-btn x-btn--solid" href="https://algora25007.github.io/KGC-India/" target="_blank" rel="noopener">Visit the website →</a>
+                <a class="x-btn" href="https://algora25007.github.io/KGC-ads/" target="_blank" rel="noopener">View the ads landing page →</a>
+              </div>
+              <p class="x-foot x-r" style="--d: 5">Kayson Global Craft · Fine Wool from the Valley of Kashmir</p>
+              <p class="x-foot x-r" style="--d: 6; margin-top: 12px">Prepared by Algora for Mr. H. B. Ahmed, Kayson Global Craft · December 2026</p>
+            </div>
+            <p class="x-pageno">18</p>
+          </section>
+        </div>
+      </main>
+      <nav class="x-ui" aria-label="Slide controls">
+        <button type="button" data-go="prev" aria-label="Previous slide">←</button>
+        <span class="x-count" aria-live="polite">1 / 18</span>
+        <button type="button" data-go="next" aria-label="Next slide">→</button>
+        <button type="button" data-go="ov" aria-label="Overview (O)">▦</button>
+        <button type="button" data-go="fs" aria-label="Fullscreen (F)">⤢</button>
+      </nav>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var R = document.documentElement;
+        try {
+          var slides = [].slice.call(document.querySelectorAll(".x-slide")), N = slides.length, i = 0, lock = 0, tx = 0, ty = 0;
+          var bar = document.querySelector(".x-bar i"), cnt = document.querySelector(".x-count"), stage = document.querySelector(".x-stage");
+          var mq = matchMedia("(min-width: 761px) and (min-height: 480px)");
+          var deck = function () { return R.classList.contains("x-dm"); };
+          var ov = function () { return R.classList.contains("x-ov"); };
+          function fit() {
+            R.style.setProperty("--s", Math.min(innerWidth / 1600, innerHeight / 900));
+            R.style.setProperty("--z", innerWidth / 6800);
+          }
+          function fromHash() {
+            var m = /(\d+)/.exec(location.hash);
+            return m ? Math.min(N, Math.max(1, +m[1])) - 1 : 0;
+          }
+          function show(n, keepHash) {
+            i = Math.max(0, Math.min(N - 1, n));
+            slides.forEach(function (s, k) {
+              s.classList.toggle("is-on", k === i);
+              if (deck() && !ov() && k !== i) s.setAttribute("aria-hidden", "true"); else s.removeAttribute("aria-hidden");
+            });
+            bar.style.width = ((i + 1) / N) * 100 + "%";
+            cnt.textContent = i + 1 + " / " + N;
+            if (deck() && !keepHash && location.hash !== "#s" + (i + 1)) history.replaceState(null, "", "#s" + (i + 1));
+          }
+          function mode() {
+            R.classList.toggle("x-dm", mq.matches);
+            if (!mq.matches) R.classList.remove("x-ov");
+            fit();
+            show(i, true);
+          }
+          function toggleOv(force) {
+            if (!deck()) return;
+            R.classList.toggle("x-ov", force);
+            show(i, true);
+            if (ov()) slides[i].scrollIntoView({ block: "center" });
+          }
+          function fs() {
+            if (!document.fullscreenElement) { if (R.requestFullscreen) R.requestFullscreen().catch(function () {}); }
+            else document.exitFullscreen();
+          }
+          document.addEventListener("keydown", function (e) {
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            var k = e.key, onCtl = e.target.closest && e.target.closest("a,button");
+            if (k === "f" || k === "F") return fs();
+            if (!deck()) return;
+            if (k === "o" || k === "O") return toggleOv();
+            if (k === "Escape" && ov()) return toggleOv(false);
+            if (k === "Enter" && ov() && !onCtl) return toggleOv(false);
+            if ((k === " " || k === "Enter") && onCtl) return;
+            var d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, " ": 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[k];
+            if (d) { e.preventDefault(); show(i + d); }
+            else if (k === "Home") { e.preventDefault(); show(0); }
+            else if (k === "End") { e.preventDefault(); show(N - 1); }
+          });
+          addEventListener("wheel", function (e) {
+            if (!deck() || ov()) return;
+            e.preventDefault();
+            var now = Date.now(), dy = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            if (Math.abs(dy) < 18 || now - lock < 800) return;
+            lock = now;
+            show(i + (dy > 0 ? 1 : -1));
+          }, { passive: false });
+          addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+          addEventListener("touchend", function (e) {
+            if (!deck() || ov()) return;
+            var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+            var d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+            if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1));
+          }, { passive: true });
+          stage.addEventListener("click", function (e) {
+            if (!ov()) return;
+            var s = e.target.closest(".x-slide");
+            if (!s) return;
+            e.preventDefault();
+            i = slides.indexOf(s);
+            toggleOv(false);
+          });
+          document.querySelector(".x-ui").addEventListener("click", function (e) {
+            var b = e.target.closest("[data-go]");
+            if (!b) return;
+            var g = b.getAttribute("data-go");
+            if (g === "prev") show(i - 1); else if (g === "next") show(i + 1); else if (g === "ov") toggleOv(); else fs();
+          });
+          addEventListener("hashchange", function () { if (deck()) show(fromHash(), true); });
+          addEventListener("resize", fit);
+          if (mq.addEventListener) mq.addEventListener("change", mode); else mq.addListener(mode);
+          addEventListener("beforeprint", function () { R.classList.remove("x-ov"); R.classList.add("x-dm"); });
+          addEventListener("afterprint", mode);
+          addEventListener("scroll", function () {
+            if (deck()) return;
+            var y = scrollY + innerHeight / 3, n = 0;
+            slides.forEach(function (s, k) { if (s.offsetTop <= y) n = k; });
+            if (n !== i) show(n, true);
+          }, { passive: true });
+          i = fromHash();
+          mode();
+          R.classList.add("x-ready");
+        } catch (err) {
+          R.classList.remove("x-dm", "x-ov", "x-ready");
+        }
+      })();
+    </script>
+  </body>
+</html>
